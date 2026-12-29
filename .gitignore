@@ -1,0 +1,27 @@
+# ---- private material: never commit ----
+# local notes and deployment-specific files
+private/
+requirement.txt
+.env
+# real seed files (only *.example.json are public)
+config/*
+!config/*.example.json
+
+# ---- runtime data ----
+data/
+*.db
+*.db-wal
+*.db-shm
+*.lock
+
+# ---- build output ----
+/bin/
+/dist/
+web/node_modules/
+internal/webui/dist/*
+!internal/webui/dist/.gitkeep
+
+# ---- OS / editors ----
+.DS_Store
+.idea/
+.vscode/

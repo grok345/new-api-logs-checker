@@ -1,0 +1,37 @@
+html, body, #app { margin: 0; height: 100%; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f5f6f8; }
+.muted { color: #888; }
+.bad { color: #d03050; font-weight: 600; }
+.good { color: #18a058; }
+.delta { font-size: 11px; margin-left: 3px; }
+.delta.up { color: #d03050; }
+.delta.down { color: #18a058; }
+.delta.neutral { color: #999; }
+.clickable { cursor: pointer; border-bottom: 1px dashed #bbb; }
+.clickable:hover { color: #2080f0; }
+.lvl-group { font-weight: 700; font-size: 14px; }
+.lvl-vendor { font-weight: 600; }
+.lvl-upstream { color: #666; }
+.cell2 { line-height: 1.25; }
+.cell2 .sub { font-size: 11px; color: #999; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.bar-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 2px 0; }
+.bar-label { width: 92px; text-align: right; color: #666; flex: none; }
+.bar-track { flex: 1; background: #f0f0f0; height: 14px; border-radius: 2px; position: relative; }
+.bar-fill { height: 100%; background: #2080f0; border-radius: 2px; }
+.bar-fill.slow { background: #f0a020; }
+.bar-fill.mark { background: #d03050; }
+.bar-val { width: 120px; color: #444; flex: none; }
+.page { padding: 16px; max-width: 1800px; margin: 0 auto; }
+pre.body { white-space: pre-wrap; margin: 0; font-family: inherit; font-size: 12px; }
+/* naive's layouts use overflow: hidden, which makes them scroll containers
+   and breaks position: sticky (the dashboard's table header) */
+.n-layout, .n-layout .n-layout-scroll-container { overflow: visible !important; }
+.app-header { padding: 0 16px; display: flex; align-items: center; gap: 16px; height: 52px; }
+.app-title { font-weight: 700; font-size: 16px; white-space: nowrap; }
+.app-version { font-size: 12px; }
+@media (max-width: 767px) {
+  .page { padding: 8px; }
+  .app-header { padding: 0 6px; gap: 6px; }
+  .app-title, .app-version { display: none; }
+}

@@ -1,0 +1,48 @@
+# new-api-logs-checker — runs as its OWN compose project and only joins new-api's
+# docker network, so `docker compose up/down/pull` here never touches new-api,
+# MySQL or Redis.
+#
+#   cp .env.example .env          # fill in NEWAPI_NETWORK, SOURCE_DSN, SECRET_KEY …
+#   mkdir -p data config          # host directories (see volumes below)
+#
+# Backup: the ./config directory (settings, login, secret.key) and .env.
+# ./data only holds the live SQLite database and can be rebuilt.
+#   docker compose pull && docker compose up -d
+#   docker compose logs checker | head -20   # secret path (and password on first start)
+#   docker compose exec checker bash          # shell inside the container (root)
+#
+# Upgrade: docker compose pull && docker compose up -d
+
+name: new-api-logs-checker
+
+services:
+  checker:
+    image: ${CHECKER_IMAGE:-ghcr.io/grok345/new-api-logs-checker:latest}
+    # Build the image yourself instead of pulling it: uncomment the next line,
+    # then run `docker compose up -d --build`.
+    # build: .
+    container_name: new-api-logs-checker
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      CONFIG_DIR: /config
+      LISTEN_ADDR: ":8090"
+    volumes:
+      - ./data:/data          # local SQLite database (live data, no need to back it up)
+      - ./config:/config      # settings.json, auth.json, secret.key: BACK THIS UP (must be writable);
+                              # first-start seeds can be put here too.
+                              # Ownership of both is fixed automatically by the entrypoint
+    ports:
+      - "127.0.0.1:${CHECKER_PORT:-8090}:8090" # only the host's Nginx can reach it
+    cpus: 0.5
+    mem_limit: 256m
+    networks: [newapi]
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "2" }
+
+networks:
+  newapi:
+    external: true
+    name: ${NEWAPI_NETWORK:?set NEWAPI_NETWORK in .env (the docker network new-api's MySQL is on)}

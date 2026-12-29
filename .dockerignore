@@ -1,0 +1,14 @@
+.git
+.github
+private
+data
+config
+docs
+web/node_modules
+internal/webui/dist/assets
+internal/webui/dist/index.html
+*.db
+*.db-wal
+*.db-shm
+.env
+requirement.txt

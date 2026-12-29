@@ -1,0 +1,21 @@
+# Local development database ONLY (never point this at production).
+#   docker compose -f docker-compose.dev.yml up -d
+#   go run ./tools/mockgen -dsn 'root:devroot@tcp(127.0.0.1:13306)/new-api' -history 6h
+#   SOURCE_DSN='checker_ro:checker_ro_dev@tcp(127.0.0.1:13306)/new-api' DATA_DIR=./data go run ./cmd/checker
+name: new-api-logs-checker-dev
+
+services:
+  mysql:
+    image: mysql:8.2.0
+    environment:
+      MYSQL_ROOT_PASSWORD: devroot
+      MYSQL_DATABASE: new-api
+      TZ: Asia/Shanghai
+    command: ["--innodb-buffer-pool-size=256M", "--skip-log-bin"]
+    ports:
+      - "127.0.0.1:13306:3306"
+    volumes:
+      - dev-mysql:/var/lib/mysql
+
+volumes:
+  dev-mysql:

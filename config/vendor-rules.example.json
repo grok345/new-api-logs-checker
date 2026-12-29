@@ -1,0 +1,5 @@
+[
+  { "vendor": "vendor-a", "type": "name_contains", "keywords": ["vendora", "vendor a"] },
+  { "vendor": "vendor-b", "type": "name_contains", "keywords": ["vendorb"] },
+  { "vendor": "vendor-c", "type": "tag_equals", "value": "vendor-c" }
+]

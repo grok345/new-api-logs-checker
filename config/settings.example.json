@@ -1,0 +1,12 @@
+{
+  "collect": { "groups": [], "backfill_hours": 48, "backfill_days": 14, "offpeak_start": "02:00", "offpeak_end": "07:00" },
+  "metrics": { "small_tok_threshold": 800, "frt_slow_ms": 10000, "stream_slow_sec": 60, "non_stream_slow_sec": 30 },
+  "smtp": { "host": "smtp.163.com", "port": 465, "security": "ssl", "username": "you@163.com", "from_name": "渠道巡检" },
+  "reports": [
+    { "id": "daily-yesterday", "name": "昨日全天报表", "enabled": true, "times": ["09:00"], "range": "yesterday",
+      "groups": ["vip"], "recipients": ["you@example.com"], "detail": "model" },
+    { "id": "daily-today", "name": "今日报表", "enabled": true, "times": ["21:00"], "range": "today",
+      "groups": ["vip"], "recipients": ["you@example.com"], "detail": "model" }
+  ],
+  "alerts": { "groups": ["vip"] }
+}
